@@ -1,0 +1,115 @@
+{
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_prefix",
+    "parser": "identity",
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": null,
+   "site": "rotary",
+   "why": "topos rope_seq: sequence index on 16 geometric planes",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": true,
+    "offset_on": null,
+    "planes": 2,
+    "presence": false,
+    "spectrum": "ladder"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_prefix",
+    "parser": "ast_stream",
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "name": "depth",
+    "params": {},
+    "version": 1
+   },
+   "kind": "metric",
+   "name": "depth",
+   "provenance": "derived",
+   "range": 23,
+   "site": "rotary",
+   "why": "topos rope_depth: 16 + 2 = 18 of 64 planes rotate; no presence term",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 1024,
+  "eot": 0,
+  "name": "py",
+  "pack": "/home/will/packs/py_ast_423k",
+  "render": "astcompact",
+  "structure": "/home/will/packs/py_ast_423k_dompath",
+  "vocab_size": 32768
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 256,
+  "n_head": 2,
+  "n_layer": 6
+ },
+ "name": "m1_depth",
+ "notes": "Port of topos-release/config/py_depth.py. Depth is FROM_PREFIX via ast_stream, gated on measured agreement >= 99% (imprint build). The loss contrast is teacher-forced; the generation claim is computability of the coordinate, not sampled-generation quality.",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": true,
+  "eval_interval": 560,
+  "eval_records": 1024,
+  "grad_clip": 1.0,
+  "learning_rate": 0.0012,
+  "lr_decay_iters": 11200,
+  "lr_smoked": true,
+  "max_iters": 11200,
+  "micro_batch": 2,
+  "min_lr": 0.00012,
+  "records_per_step": 256,
+  "token_budget": 8192,
+  "warmup_iters": 224,
+  "weight_decay": 0.1
+ },
+ "task": "generate"
+}

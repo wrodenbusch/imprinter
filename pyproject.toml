@@ -1,0 +1,64 @@
+# Packaging. The build-system table is REQUIRED for `pip install .` to work the modern way:
+# without it pip falls back to legacy setuptools behaviour, which is exactly the kind of thing
+# that makes an outside researcher's install fail in a way they cannot diagnose. This project is
+# meant to be installed by people who did not write it (see
+# the imprinter tool repo's docs/design/extension-contracts.md section 1), so it is not
+# optional hygiene.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imprinter"
+version = "0.0.1"
+description = "A harness for positional-metadata experiments: what a model is told about each token beyond its identity."
+readme = "README.md"
+requires-python = ">=3.12"
+# MIT (owner's choice, 2026-10-24). This licenses the CODE ONLY. Every corpus keeps its own
+# terms, which are stricter and are enforced separately by `imprint publish`: the chorale
+# encoding carries no stated licence and is NOT redistributable, and the ProGen2 weights are
+# BSD-3-Clause. A permissive code licence does not make the data publishable -- see each
+# extension's LICENCE dict.
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# **Floors, not exact pins, and the distinction is deliberate.** An exact pin here would force
+# every outside installer's environment to match this machine's, which in practice means
+# imprinter installs nowhere but a dedicated virtualenv. Reproducibility does not live here: a
+# shared experiment file records the EXACT versions its runs used, and the harness refuses to
+# rerun against anything else (the CODE_PIN refusal). The right place for an exact version is
+# the result, not the install.
+#
+# Exercised by the test suite: numpy 2.5.3, torch 2.14.1 (cu130). Older versions above these
+# floors are expected to work and are not tested here.
+dependencies = [
+    "numpy>=2.5",
+    "torch>=2.6",   # 2.6 is where torch.load defaults to weights_only; sites/, model.py, pack.py, train
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+#: Data in and results out on the Hugging Face Hub (imprinter.data, imprinter.weights,
+#: imprinter.publish). Imported inside functions only; the core runs without them.
+hub = ["huggingface_hub>=2.2", "pyarrow>=19", "safetensors>=0.8"]
+
+[project.scripts]
+imprint = "imprinter.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Markers for tests that need something this repo does not ship. All of them SKIP when the
+# thing is absent, which is the default on a fresh clone -- see tests/refs.py for the
+# IMPRINTER_TEST_* variables that point them at your own copies.
+markers = [
+    "topos: needs the topos reference tree and the Python AST pack ($IMPRINTER_TEST_TOPOS, $IMPRINTER_TEST_PY_PACK)",
+    "gpu: needs a CUDA card; run with CUDA_VISIBLE_DEVICES set to exactly one free device",
+    "live_cache_readonly: reads an existing on-disk cache read-only, and fails if any file in it changes",
+]
+
+[tool.setuptools.packages.find]
+include = ["imprinter", "imprinter.*"]

@@ -1,0 +1,112 @@
+{
+ "coordinates": [
+  {
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_prefix",
+    "parser": "identity",
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": null,
+   "site": "rotary",
+   "why": "the trivial imprinter: sequence index on 16 planes",
+   "width": 1
+  },
+  {
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": true,
+    "offset_on": null,
+    "planes": 2,
+    "presence": true,
+    "spectrum": "ladder"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_prefix",
+    "parser": "chat_roles",
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "name": "speaker",
+    "params": {},
+    "version": 1
+   },
+   "kind": "categorical",
+   "name": "speaker",
+   "provenance": "declared",
+   "range": 2,
+   "site": "rotary",
+   "why": "an absolute, categorical payload on rotary planes: finding 1 predicts the embedding wins",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 2048,
+  "eot": 50256,
+  "name": "chat",
+  "pack": "/mnt/ai/packs/chat_wildchat_b2048_causal",
+  "render": "chat",
+  "structure": "/mnt/ai/packs/chat_wildchat_b2048_causal_dompath",
+  "vocab_size": 50304
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 256,
+  "n_head": 2,
+  "n_layer": 6
+ },
+ "name": "chat_speaker@rotary",
+ "notes": "",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 655,
+  "eval_records": 1024,
+  "grad_clip": 1.0,
+  "learning_rate": 0.0012,
+  "lr_decay_iters": 13100,
+  "lr_smoked": false,
+  "max_iters": 13100,
+  "min_lr": 0.00012,
+  "records_per_step": 32,
+  "token_budget": 8192,
+  "warmup_iters": 262,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

@@ -1,0 +1,112 @@
+{
+ "coordinates": [
+  {
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_prefix",
+    "parser": "identity",
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": null,
+   "site": "rotary",
+   "why": "the trivial imprinter: sequence index on 16 planes",
+   "width": 1
+  },
+  {
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": true,
+    "offset_on": null,
+    "planes": 2,
+    "presence": false,
+    "spectrum": "ladder"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "withheld",
+    "parser": null,
+    "withhold_frac": 0.3
+   },
+   "extract": {
+    "name": "depth",
+    "params": {},
+    "version": 1
+   },
+   "kind": "metric",
+   "name": "depth",
+   "provenance": "derived",
+   "range": 23,
+   "site": "rotary",
+   "why": "withheld on 30% of train records so the model also runs without it (the measured generation remedy)",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 2048,
+  "eot": 50256,
+  "name": "webs",
+  "pack": "/mnt/ai/packs/web_whole_b2048",
+  "render": "text",
+  "structure": "/mnt/ai/packs/web_whole_b2048_dompath",
+  "vocab_size": 50304
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 256,
+  "n_head": 2,
+  "n_layer": 6
+ },
+ "name": "webs_depthdrop30",
+ "notes": "Port of the working-repo webc_depthdrop30 arm; task=generate is legal only because depth is WITHHELD.",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 469,
+  "eval_records": 1024,
+  "grad_clip": 1.0,
+  "learning_rate": 0.0012,
+  "lr_decay_iters": 9375,
+  "lr_smoked": true,
+  "max_iters": 9375,
+  "min_lr": 0.00012,
+  "records_per_step": 32,
+  "token_budget": 8192,
+  "warmup_iters": 188,
+  "weight_decay": 0.1
+ },
+ "task": "generate"
+}

@@ -1,0 +1,1402 @@
+{
+ "imprinter": {
+  "file_version": 2,
+  "api": 1,
+  "version": "0.0.1",
+  "commit": "e91ccde87904dae98efff6033fbaf7f124ee03a0",
+  "tree": "bd4aa71921ed701790761ba5da0f3e12349b717cb943beb584aa224eea8979bc",
+  "trees": {
+   "imprinter": "e6b3e661a80d863d2140025504324d49f3f72bb4",
+   "imprinter_extensions": "b5887323c79b9473a6e078d192399ce422c01660"
+  },
+  "dirty": false
+ },
+ "experiment": {
+  "family": {
+   "campaign": "m1-py-depth",
+   "hypothesis": {
+    "text": "Reproduction of topos: on the Python AST pack, tree depth on 2 rotary planes beside 16 sequence planes lowers validation loss against sequence alone (topos: -0.0076304 nats/token, 5/5, paper Table 2).",
+    "predicate": "mean('depth vs seq') < 0 and q('depth vs seq') < 0.05"
+   },
+   "arms": {
+    "seq": {
+     "corpus": {
+      "name": "py",
+      "pack": "/home/will/packs/py_ast_423k",
+      "structure": "/home/will/packs/py_ast_423k_dompath",
+      "render": "astcompact",
+      "block_size": 1024,
+      "vocab_size": 32768,
+      "eot": 0,
+      "format": null,
+      "source": null,
+      "source_files": {},
+      "files": {}
+     },
+     "geometry": {
+      "n_layer": 6,
+      "n_head": 2,
+      "n_embd": 256,
+      "bias": false,
+      "dropout": 0.0
+     },
+     "schedule": {
+      "records_per_step": 256,
+      "token_budget": 8192,
+      "max_iters": 11200,
+      "learning_rate": 0.0012,
+      "min_lr": 0.00012,
+      "warmup_iters": 224,
+      "lr_decay_iters": 11200,
+      "eval_interval": 560,
+      "eval_records": 1024,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "betas": [
+       0.9,
+       0.95
+      ],
+      "lr_smoked": true,
+      "compile": true,
+      "micro_batch": 2,
+      "eval_test_records": 0,
+      "keep_checkpoints": "all"
+     },
+     "coordinates": [
+      {
+       "name": "seq",
+       "extract": {
+        "name": "seq",
+        "version": 1,
+        "params": {},
+        "fn": null
+       },
+       "kind": "metric",
+       "site": "rotary",
+       "allocation": {
+        "planes": 16,
+        "spectrum": "geometric",
+        "base_step": 0.31622776601683805,
+        "ladder_ratio": 16.0,
+        "base": 10000.0,
+        "presence": false,
+        "learned": false,
+        "layers": null,
+        "heads": null,
+        "offset_on": null,
+        "decay": false,
+        "harmonics": [],
+        "period": 6.283185307179586,
+        "_type": "RotaryAllocation"
+       },
+       "provenance": "declared",
+       "at_inference": {
+        "mode": "from_prefix",
+        "parser": "identity",
+        "withhold_frac": 0.0,
+        "estimator": null,
+        "estimator_accuracy": null
+       },
+       "width": 1,
+       "range": null,
+       "why": "topos rope_seq: sequence index on 16 geometric planes",
+       "acknowledge": [],
+       "inject": null
+      }
+     ],
+     "task": "generate",
+     "name": "m1_seq",
+     "notes": "Port of topos-release/config/py_rope_seq.py.",
+     "backbone": null
+    },
+    "depth": {
+     "corpus": {
+      "name": "py",
+      "pack": "/home/will/packs/py_ast_423k",
+      "structure": "/home/will/packs/py_ast_423k_dompath",
+      "render": "astcompact",
+      "block_size": 1024,
+      "vocab_size": 32768,
+      "eot": 0,
+      "format": null,
+      "source": null,
+      "source_files": {},
+      "files": {}
+     },
+     "geometry": {
+      "n_layer": 6,
+      "n_head": 2,
+      "n_embd": 256,
+      "bias": false,
+      "dropout": 0.0
+     },
+     "schedule": {
+      "records_per_step": 256,
+      "token_budget": 8192,
+      "max_iters": 11200,
+      "learning_rate": 0.0012,
+      "min_lr": 0.00012,
+      "warmup_iters": 224,
+      "lr_decay_iters": 11200,
+      "eval_interval": 560,
+      "eval_records": 1024,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "betas": [
+       0.9,
+       0.95
+      ],
+      "lr_smoked": true,
+      "compile": true,
+      "micro_batch": 2,
+      "eval_test_records": 0,
+      "keep_checkpoints": "all"
+     },
+     "coordinates": [
+      {
+       "name": "seq",
+       "extract": {
+        "name": "seq",
+        "version": 1,
+        "params": {},
+        "fn": null
+       },
+       "kind": "metric",
+       "site": "rotary",
+       "allocation": {
+        "planes": 16,
+        "spectrum": "geometric",
+        "base_step": 0.31622776601683805,
+        "ladder_ratio": 16.0,
+        "base": 10000.0,
+        "presence": false,
+        "learned": false,
+        "layers": null,
+        "heads": null,
+        "offset_on": null,
+        "decay": false,
+        "harmonics": [],
+        "period": 6.283185307179586,
+        "_type": "RotaryAllocation"
+       },
+       "provenance": "declared",
+       "at_inference": {
+        "mode": "from_prefix",
+        "parser": "identity",
+        "withhold_frac": 0.0,
+        "estimator": null,
+        "estimator_accuracy": null
+       },
+       "width": 1,
+       "range": null,
+       "why": "topos rope_seq: sequence index on 16 geometric planes",
+       "acknowledge": [],
+       "inject": null
+      },
+      {
+       "name": "depth",
+       "extract": {
+        "name": "depth",
+        "version": 1,
+        "params": {},
+        "fn": null
+       },
+       "kind": "metric",
+       "site": "rotary",
+       "allocation": {
+        "planes": 2,
+        "spectrum": "ladder",
+        "base_step": 0.31622776601683805,
+        "ladder_ratio": 16.0,
+        "base": 10000.0,
+        "presence": false,
+        "learned": true,
+        "layers": null,
+        "heads": null,
+        "offset_on": null,
+        "decay": false,
+        "harmonics": [],
+        "period": 6.283185307179586,
+        "_type": "RotaryAllocation"
+       },
+       "provenance": "derived",
+       "at_inference": {
+        "mode": "from_prefix",
+        "parser": "ast_stream",
+        "withhold_frac": 0.0,
+        "estimator": null,
+        "estimator_accuracy": null
+       },
+       "width": 1,
+       "range": 23,
+       "why": "topos rope_depth: 16 + 2 = 18 of 64 planes rotate; no presence term",
+       "acknowledge": [],
+       "inject": null
+      }
+     ],
+     "task": "generate",
+     "name": "m1_depth",
+     "notes": "Port of topos-release/config/py_depth.py. Depth is FROM_PREFIX via ast_stream, gated on measured agreement >= 99% (imprint build). The loss contrast is teacher-forced; the generation claim is computability of the coordinate, not sampled-generation quality.",
+     "backbone": null
+    }
+   },
+   "contrasts": [
+    {
+     "a": "depth",
+     "b": "seq",
+     "metric": "val_nats_tok",
+     "split": "val",
+     "at": "final",
+     "mask": null,
+     "label": "depth vs seq",
+     "stat": null,
+     "stat_args": {}
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "floor": {
+    "source": "pooled:py",
+    "sd_paired": 0.002035
+   },
+   "parent": null,
+   "created": 1791945862.9887502,
+   "notes": "",
+   "hash_version": 1
+  },
+  "campaign": {
+   "adopt_schedule": false,
+   "agent_readable": true,
+   "allowed_backbones": [
+    "imprinter.model:gpt"
+   ],
+   "allowed_statistics": [
+    "imprinter.stats.paired:paired_t"
+   ],
+   "budget_gpu_hours": 16.0,
+   "component_root": "",
+   "corpus": {
+    "block_size": 1024,
+    "eot": 0,
+    "files": {},
+    "format": null,
+    "name": "py",
+    "pack": "/home/will/packs/py_ast_423k",
+    "render": "astcompact",
+    "source": null,
+    "source_files": {},
+    "structure": "/home/will/packs/py_ast_423k_dompath",
+    "vocab_size": 32768
+   },
+   "data_licence": {},
+   "data_source": "private",
+   "device": "auto",
+   "floors": {
+    "pooled:py": 0.002035
+   },
+   "geometry": {
+    "bias": false,
+    "dropout": 0.0,
+    "n_embd": 256,
+    "n_head": 2,
+    "n_layer": 6
+   },
+   "hours_by_site": {},
+   "hours_per_run": 1.1,
+   "leak_canary": {},
+   "ledger_chained": false,
+   "name": "m1-py-depth",
+   "notes": "sd_paired pooled over the 25 py arms with >=5 finished seeds vs rope_seq in /mnt/ai/topos-runs/py (df 115). Budget: 10 runs x 1.1 h + margin for one retry wave.",
+   "schedule": {
+    "betas": [
+     0.9,
+     0.95
+    ],
+    "compile": true,
+    "eval_interval": 560,
+    "eval_records": 1024,
+    "eval_test_records": 0,
+    "grad_clip": 1.0,
+    "keep_checkpoints": "all",
+    "learning_rate": 0.0012,
+    "lr_decay_iters": 11200,
+    "lr_smoked": true,
+    "max_iters": 11200,
+    "micro_batch": 2,
+    "min_lr": 0.00012,
+    "records_per_step": 256,
+    "token_budget": 8192,
+    "warmup_iters": 224,
+    "weight_decay": 0.1
+   },
+   "seeds_available": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "single_family": false
+  }
+ },
+ "code": {
+  "pins": {
+   "imprinter": "0.0.1",
+   "torch": "2.14.1",
+   "numpy": "2.5.3"
+  },
+  "local": {}
+ },
+ "data": {
+  "source": "private",
+  "files": {
+   "pack/meta.json": "sha256:b4819f042bee721aef392d3cdce8d279396949e3ca2d15b8222e1f60862c6363",
+   "pack/tok_off.npy": "sha256:7f65e8d1a673829510e87226d9c2b5b72ac7119b1ced806dddfc033c62ea8f6d",
+   "pack/tokens.npy": "sha256:c2ddc07ceeb000101c34379e1fa1d2c6671a7cbfd1341ce57783b9f2b8712439",
+   "structure/manifest.json": "sha256:26567bd3d2ebce85b6b0eb4ac74f819f179fd44da976e74bb5f130ed4298615c",
+   "structure/node_off.npy": "sha256:d8fc01c1c74499c56de1683f56473e6ad870251d10ceae4d82d845a2255090ba",
+   "structure/node_path.npy": "sha256:354e3fea981bac2a148a9d81869ea67972267ea402369b12fcf591950eb3038b",
+   "structure/tok_node.npy": "sha256:a5b080f781f170f0cc8c63ac839ce8f3733598fee6e4bd4f0d1fb4fb18fa51f8",
+   "structure/tok_slot.npy": "sha256:350b06a85733e1ee3230275d11076ca1c493a2928b1c50b49a069972966e6be1",
+   "structure/tok_within.npy": "sha256:6fe0dc39ec4be18498b8c72d249f2ed206cba702454d76443527a47a89e9903d"
+  }
+ },
+ "builds": {
+  "py/0e106d2ea7335a99": {
+   "coordinate": "seq",
+   "sha256": "sha256:b63d76629a7be41929ac2457c5957f72235d1477c35e60a9315f8991740dd0c8",
+   "stats_sha256": "sha256:556ea760a5fbce30c452316c10c8c44d26239740647d2b525909d202f3b73b38"
+  },
+  "py/0290baac3e99a3aa": {
+   "coordinate": "depth",
+   "sha256": "sha256:6573cc7006342e2d36cf486f80008f483f42d043590275d88ff430a0f92b97c1",
+   "stats_sha256": "sha256:bb9203e4876d5c8357d7fde4a821accabe3be45d5c030f7585d7dc1e5dc528e0"
+  }
+ },
+ "environment": {
+  "distributions": {
+   "Jinja2": "3.1.6",
+   "MarkupSafe": "3.0.4",
+   "PyYAML": "6.0.3",
+   "Pygments": "2.21.0",
+   "anyio": "4.15.1",
+   "biotite": "1.7.1",
+   "biotraj": "1.2.2",
+   "certifi": "2026.7.22",
+   "charset-normalizer": "3.5.2",
+   "click": "8.5.0",
+   "cuda-bindings": "13.4.3",
+   "cuda-pathfinder": "1.8.3",
+   "cuda-toolkit": "13.0.3.0",
+   "filelock": "4.1.1",
+   "fsspec": "2026.9.0",
+   "h11": "0.16.0",
+   "hf-xet": "1.7.0",
+   "httpcore2": "2.13.1",
+   "httpx2": "2.13.1",
+   "huggingface_hub": "2.2.0",
+   "idna": "3.20",
+   "imprinter": "0.0.1",
+   "iniconfig": "2.3.1",
+   "mpmath": "1.3.0",
+   "msgpack": "1.2.3",
+   "networkx": "3.7",
+   "numpy": "2.5.3",
+   "nvidia-cublas": "13.1.1.3",
+   "nvidia-cuda-cupti": "13.0.85",
+   "nvidia-cuda-nvrtc": "13.0.88",
+   "nvidia-cuda-runtime": "13.0.96",
+   "nvidia-cudnn-cu13": "9.24.0.43",
+   "nvidia-cufft": "12.0.0.61",
+   "nvidia-cufile": "1.15.1.6",
+   "nvidia-curand": "10.4.0.35",
+   "nvidia-cusolver": "12.0.4.66",
+   "nvidia-cusparse": "12.6.3.3",
+   "nvidia-cusparselt-cu13": "0.8.1",
+   "nvidia-nccl-cu13": "2.30.7",
+   "nvidia-nvjitlink": "13.4.92",
+   "nvidia-nvshmem-cu13": "3.4.5",
+   "nvidia-nvtx": "13.0.85",
+   "packaging": "26.3",
+   "pip": "24.0",
+   "pluggy": "1.6.0",
+   "pyarrow": "26.0.0",
+   "pytest": "9.1.1",
+   "requests": "2.34.2",
+   "safetensors": "0.8.0",
+   "scipy": "1.18.1",
+   "setuptools": "84.0.0",
+   "sympy": "1.14.0",
+   "torch": "2.14.1",
+   "tqdm": "4.70.1",
+   "triton": "3.8.0",
+   "truststore": "0.10.5",
+   "typing_extensions": "4.16.0",
+   "urllib3": "2.8.0"
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "cuda": "13.0",
+  "gpu": null,
+  "devices": [
+   {
+    "device": null,
+    "precision": null,
+    "gpu": null,
+    "cuda": null
+   }
+  ]
+ },
+ "result": {
+  "verdict": true,
+  "rows": [
+   {
+    "contrast": "depth vs seq",
+    "result": {
+     "a": "depth",
+     "b": "seq",
+     "metric": "val_nats_tok",
+     "at": "final",
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "diffs": [
+      -0.006473833068637025,
+      -0.00824714413482136,
+      -0.006076953522295148,
+      -0.007705567289499671,
+      -0.006060663749718864
+     ],
+     "mean": -0.006912832352994414,
+     "sd": 0.001003297280266954,
+     "se": 0.00044868818406351344,
+     "t": -15.406762643911918,
+     "p": 0.00010356323712029483,
+     "won": 5,
+     "n": 5,
+     "ci95": [
+      -0.008158590465451998,
+      -0.005667074240536829
+     ],
+     "verdict": "SEPARATED",
+     "base_mean": 0.3454947629223865,
+     "slope_a": -0.014921329324606413,
+     "slope_b": -0.015371758460400807,
+     "flags": [],
+     "selected_late": null
+    },
+    "q": 0.00010356323712029483,
+    "mde": 0.0025267862364549104,
+    "below_resolution": false,
+    "still_moving": true,
+    "flags": []
+   }
+  ],
+  "per_seed": {
+   "seq": {
+    "0": 0.3470037664721938,
+    "1": 0.34427294604193875,
+    "2": 0.34375134637567495,
+    "3": 0.3456675468619936,
+    "4": 0.34677820886013155
+   },
+   "depth": {
+    "0": 0.34052993340355675,
+    "1": 0.3360258019071174,
+    "2": 0.3376743928533798,
+    "3": 0.3379619795724939,
+    "4": 0.3407175451104127
+   }
+  },
+  "step0": {
+   "seq": {
+    "0": 10.410733283891842,
+    "1": 10.47033005458389,
+    "2": 10.447085178679796,
+    "3": 10.410999959633145,
+    "4": 10.46291280810999
+   },
+   "depth": {
+    "0": 10.410744228487035,
+    "1": 10.470321826271235,
+    "2": 10.447093486500796,
+    "3": 10.410991627965414,
+    "4": 10.462888586003562
+   }
+  },
+  "curves": {
+   "seq": {
+    "0": [
+     {
+      "step": 0,
+      "val_nats_tok": 10.410733283891842
+     },
+     {
+      "step": 560,
+      "val_nats_tok": 1.1932069579646256
+     },
+     {
+      "step": 1120,
+      "val_nats_tok": 0.8261454152199816
+     },
+     {
+      "step": 1680,
+      "val_nats_tok": 0.7132401381431668
+     },
+     {
+      "step": 2240,
+      "val_nats_tok": 0.6271032821997864
+     },
+     {
+      "step": 2800,
+      "val_nats_tok": 0.5868603873730625
+     },
+     {
+      "step": 3360,
+      "val_nats_tok": 0.5567066875921649
+     },
+     {
+      "step": 3920,
+      "val_nats_tok": 0.5267270651268723
+     },
+     {
+      "step": 4480,
+      "val_nats_tok": 0.49896888766797604
+     },
+     {
+      "step": 5040,
+      "val_nats_tok": 0.47853284176632255
+     },
+     {
+      "step": 5600,
+      "val_nats_tok": 0.4591395226342279
+     },
+     {
+      "step": 6160,
+      "val_nats_tok": 0.4456042958141405
+     },
+     {
+      "step": 6720,
+      "val_nats_tok": 0.4303789153241981
+     },
+     {
+      "step": 7280,
+      "val_nats_tok": 0.4133119812119657
+     },
+     {
+      "step": 7840,
+      "val_nats_tok": 0.4013692107043632
+     },
+     {
+      "step": 8400,
+      "val_nats_tok": 0.3855334613116844
+     },
+     {
+      "step": 8960,
+      "val_nats_tok": 0.3761755628702532
+     },
+     {
+      "step": 9520,
+      "val_nats_tok": 0.3638178161937803
+     },
+     {
+      "step": 10080,
+      "val_nats_tok": 0.357386211672716
+     },
+     {
+      "step": 10640,
+      "val_nats_tok": 0.35295477655698754
+     },
+     {
+      "step": 11200,
+      "val_nats_tok": 0.3470037664721938
+     }
+    ],
+    "1": [
+     {
+      "step": 0,
+      "val_nats_tok": 10.47033005458389
+     },
+     {
+      "step": 560,
+      "val_nats_tok": 1.1807501319704135
+     },
+     {
+      "step": 1120,
+      "val_nats_tok": 0.8330458771134975
+     },
+     {
+      "step": 1680,
+      "val_nats_tok": 0.6980156098467682
+     },
+     {
+      "step": 2240,
+      "val_nats_tok": 0.6326173825092444
+     },
+     {
+      "step": 2800,
+      "val_nats_tok": 0.5868455787718828
+     },
+     {
+      "step": 3360,
+      "val_nats_tok": 0.5419863537935059
+     },
+     {
+      "step": 3920,
+      "val_nats_tok": 0.5193576519786159
+     },
+     {
+      "step": 4480,
+      "val_nats_tok": 0.4972613205105439
+     },
+     {
+      "step": 5040,
+      "val_nats_tok": 0.47949971150766363
+     },
+     {
+      "step": 5600,
+      "val_nats_tok": 0.45932722721331276
+     },
+     {
+      "step": 6160,
+      "val_nats_tok": 0.4396268243553249
+     },
+     {
+      "step": 6720,
+      "val_nats_tok": 0.42503626970387126
+     },
+     {
+      "step": 7280,
+      "val_nats_tok": 0.4071226314587707
+     },
+     {
+      "step": 7840,
+      "val_nats_tok": 0.3993923390369198
+     },
+     {
+      "step": 8400,
+      "val_nats_tok": 0.38166950691730195
+     },
+     {
+      "step": 8960,
+      "val_nats_tok": 0.3721362285089146
+     },
+     {
+      "step": 9520,
+      "val_nats_tok": 0.36355793598904296
+     },
+     {
+      "step": 10080,
+      "val_nats_tok": 0.355114752967255
+     },
+     {
+      "step": 10640,
+      "val_nats_tok": 0.34929562707155254
+     },
+     {
+      "step": 11200,
+      "val_nats_tok": 0.34427294604193875
+     }
+    ],
+    "2": [
+     {
+      "step": 0,
+      "val_nats_tok": 10.447085178679796
+     },
+     {
+      "step": 560,
+      "val_nats_tok": 1.1788696604618916
+     },
+     {
+      "step": 1120,
+      "val_nats_tok": 0.8418713322917409
+     },
+     {
+      "step": 1680,
+      "val_nats_tok": 0.7028164997311528
+     },
+     {
+      "step": 2240,
+      "val_nats_tok": 0.6357397215095598
+     },
+     {
+      "step": 2800,
+      "val_nats_tok": 0.5853855510935779
+     },
+     {
+      "step": 3360,
+      "val_nats_tok": 0.5546421029223028
+     },
+     {
+      "step": 3920,
+      "val_nats_tok": 0.5195671980003833
+     },
+     {
+      "step": 4480,
+      "val_nats_tok": 0.4929154794665023
+     },
+     {
+      "step": 5040,
+      "val_nats_tok": 0.47955852264843557
+     },
+     {
+      "step": 5600,
+      "val_nats_tok": 0.46781158854233
+     },
+     {
+      "step": 6160,
+      "val_nats_tok": 0.4392990018015172
+     },
+     {
+      "step": 6720,
+      "val_nats_tok": 0.4254974078655114
+     },
+     {
+      "step": 7280,
+      "val_nats_tok": 0.40440371412362286
+     },
+     {
+      "step": 7840,
+      "val_nats_tok": 0.39560203543803835
+     },
+     {
+      "step": 8400,
+      "val_nats_tok": 0.38104419729632766
+     },
+     {
+      "step": 8960,
+      "val_nats_tok": 0.37122941252431185
+     },
+     {
+      "step": 9520,
+      "val_nats_tok": 0.3619846398963212
+     },
+     {
+      "step": 10080,
+      "val_nats_tok": 0.35576045927907496
+     },
+     {
+      "step": 10640,
+      "val_nats_tok": 0.3499120541797853
+     },
+     {
+      "step": 11200,
+      "val_nats_tok": 0.34375134637567495
+     }
+    ],
+    "3": [
+     {
+      "step": 0,
+      "val_nats_tok": 10.410999959633145
+     },
+     {
+      "step": 560,
+      "val_nats_tok": 1.1734834500213975
+     },
+     {
+      "step": 1120,
+      "val_nats_tok": 0.8193415786696044
+     },
+     {
+      "step": 1680,
+      "val_nats_tok": 0.6969883465167761
+     },
+     {
+      "step": 2240,
+      "val_nats_tok": 0.6284416218633267
+     },
+     {
+      "step": 2800,
+      "val_nats_tok": 0.5842013382278141
+     },
+     {
+      "step": 3360,
+      "val_nats_tok": 0.5423226699773355
+     },
+     {
+      "step": 3920,
+      "val_nats_tok": 0.5181342990821688
+     },
+     {
+      "step": 4480,
+      "val_nats_tok": 0.4925952849864173
+     },
+     {
+      "step": 5040,
+      "val_nats_tok": 0.47133090849781
+     },
+     {
+      "step": 5600,
+      "val_nats_tok": 0.4551475462416437
+     },
+     {
+      "step": 6160,
+      "val_nats_tok": 0.4412171902050589
+     },
+     {
+      "step": 6720,
+      "val_nats_tok": 0.4222888646389829
+     },
+     {
+      "step": 7280,
+      "val_nats_tok": 0.40794648804602757
+     },
+     {
+      "step": 7840,
+      "val_nats_tok": 0.3968365463052218
+     },
+     {
+      "step": 8400,
+      "val_nats_tok": 0.38413425405403245
+     },
+     {
+      "step": 8960,
+      "val_nats_tok": 0.3732324988292729
+     },
+     {
+      "step": 9520,
+      "val_nats_tok": 0.36609516292832994
+     },
+     {
+      "step": 10080,
+      "val_nats_tok": 0.35498770102581684
+     },
+     {
+      "step": 10640,
+      "val_nats_tok": 0.3500267499684182
+     },
+     {
+      "step": 11200,
+      "val_nats_tok": 0.3456675468619936
+     }
+    ],
+    "4": [
+     {
+      "step": 0,
+      "val_nats_tok": 10.46291280810999
+     },
+     {
+      "step": 560,
+      "val_nats_tok": 1.185563224992121
+     },
+     {
+      "step": 1120,
+      "val_nats_tok": 0.8359945788812061
+     },
+     {
+      "step": 1680,
+      "val_nats_tok": 0.7068512473417875
+     },
+     {
+      "step": 2240,
+      "val_nats_tok": 0.6282163672169763
+     },
+     {
+      "step": 2800,
+      "val_nats_tok": 0.598945862520897
+     },
+     {
+      "step": 3360,
+      "val_nats_tok": 0.5506125874791151
+     },
+     {
+      "step": 3920,
+      "val_nats_tok": 0.530626676810452
+     },
+     {
+      "step": 4480,
+      "val_nats_tok": 0.5010179939794048
+     },
+     {
+      "step": 5040,
+      "val_nats_tok": 0.48470699066897743
+     },
+     {
+      "step": 5600,
+      "val_nats_tok": 0.46461313130833765
+     },
+     {
+      "step": 6160,
+      "val_nats_tok": 0.44583815167100316
+     },
+     {
+      "step": 6720,
+      "val_nats_tok": 0.4264454234129787
+     },
+     {
+      "step": 7280,
+      "val_nats_tok": 0.4137503252027804
+     },
+     {
+      "step": 7840,
+      "val_nats_tok": 0.39839013865586465
+     },
+     {
+      "step": 8400,
+      "val_nats_tok": 0.38468595395217536
+     },
+     {
+      "step": 8960,
+      "val_nats_tok": 0.3734756113860223
+     },
+     {
+      "step": 9520,
+      "val_nats_tok": 0.3629951261671696
+     },
+     {
+      "step": 10080,
+      "val_nats_tok": 0.3585309515570689
+     },
+     {
+      "step": 10640,
+      "val_nats_tok": 0.3507145362082013
+     },
+     {
+      "step": 11200,
+      "val_nats_tok": 0.34677820886013155
+     }
+    ]
+   },
+   "depth": {
+    "0": [
+     {
+      "step": 0,
+      "val_nats_tok": 10.410744228487035
+     },
+     {
+      "step": 560,
+      "val_nats_tok": 1.1508052297309286
+     },
+     {
+      "step": 1120,
+      "val_nats_tok": 0.8163436425243255
+     },
+     {
+      "step": 1680,
+      "val_nats_tok": 0.6875541751300092
+     },
+     {
+      "step": 2240,
+      "val_nats_tok": 0.6181249186518056
+     },
+     {
+      "step": 2800,
+      "val_nats_tok": 0.5795048713122694
+     },
+     {
+      "step": 3360,
+      "val_nats_tok": 0.5481607575984017
+     },
+     {
+      "step": 3920,
+      "val_nats_tok": 0.5119906686633267
+     },
+     {
+      "step": 4480,
+      "val_nats_tok": 0.4858484264329916
+     },
+     {
+      "step": 5040,
+      "val_nats_tok": 0.46606140780859906
+     },
+     {
+      "step": 5600,
+      "val_nats_tok": 0.45159380399516486
+     },
+     {
+      "step": 6160,
+      "val_nats_tok": 0.4344656343144492
+     },
+     {
+      "step": 6720,
+      "val_nats_tok": 0.4225350344371333
+     },
+     {
+      "step": 7280,
+      "val_nats_tok": 0.4040923013017405
+     },
+     {
+      "step": 7840,
+      "val_nats_tok": 0.39188459957995103
+     },
+     {
+      "step": 8400,
+      "val_nats_tok": 0.3772378313965375
+     },
+     {
+      "step": 8960,
+      "val_nats_tok": 0.3682595205155168
+     },
+     {
+      "step": 9520,
+      "val_nats_tok": 0.3585402023752864
+     },
+     {
+      "step": 10080,
+      "val_nats_tok": 0.34992101293054073
+     },
+     {
+      "step": 10640,
+      "val_nats_tok": 0.34684923322963507
+     },
+     {
+      "step": 11200,
+      "val_nats_tok": 0.34052993340355675
+     }
+    ],
+    "1": [
+     {
+      "step": 0,
+      "val_nats_tok": 10.470321826271235
+     },
+     {
+      "step": 560,
+      "val_nats_tok": 1.1602596115829333
+     },
+     {
+      "step": 1120,
+      "val_nats_tok": 0.812663350263291
+     },
+     {
+      "step": 1680,
+      "val_nats_tok": 0.6718014494740228
+     },
+     {
+      "step": 2240,
+      "val_nats_tok": 0.6150965488494797
+     },
+     {
+      "step": 2800,
+      "val_nats_tok": 0.574710358203287
+     },
+     {
+      "step": 3360,
+      "val_nats_tok": 0.5314845537703901
+     },
+     {
+      "step": 3920,
+      "val_nats_tok": 0.5072692056853605
+     },
+     {
+      "step": 4480,
+      "val_nats_tok": 0.48200861773927395
+     },
+     {
+      "step": 5040,
+      "val_nats_tok": 0.4680875271633643
+     },
+     {
+      "step": 5600,
+      "val_nats_tok": 0.44674906243421
+     },
+     {
+      "step": 6160,
+      "val_nats_tok": 0.4271904367662554
+     },
+     {
+      "step": 6720,
+      "val_nats_tok": 0.41558084223598823
+     },
+     {
+      "step": 7280,
+      "val_nats_tok": 0.3964986746003816
+     },
+     {
+      "step": 7840,
+      "val_nats_tok": 0.38762599411976395
+     },
+     {
+      "step": 8400,
+      "val_nats_tok": 0.37356105460596467
+     },
+     {
+      "step": 8960,
+      "val_nats_tok": 0.36238353440381393
+     },
+     {
+      "step": 9520,
+      "val_nats_tok": 0.3568473041863808
+     },
+     {
+      "step": 10080,
+      "val_nats_tok": 0.3450406488070986
+     },
+     {
+      "step": 10640,
+      "val_nats_tok": 0.34029694611276107
+     },
+     {
+      "step": 11200,
+      "val_nats_tok": 0.3360258019071174
+     }
+    ],
+    "2": [
+     {
+      "step": 0,
+      "val_nats_tok": 10.447093486500796
+     },
+     {
+      "step": 560,
+      "val_nats_tok": 1.1533927716474424
+     },
+     {
+      "step": 1120,
+      "val_nats_tok": 0.829836912522587
+     },
+     {
+      "step": 1680,
+      "val_nats_tok": 0.6828323979177884
+     },
+     {
+      "step": 2240,
+      "val_nats_tok": 0.6198410001446144
+     },
+     {
+      "step": 2800,
+      "val_nats_tok": 0.5684540777696834
+     },
+     {
+      "step": 3360,
+      "val_nats_tok": 0.5423627906518884
+     },
+     {
+      "step": 3920,
+      "val_nats_tok": 0.5077450604020769
+     },
+     {
+      "step": 4480,
+      "val_nats_tok": 0.48616978094405433
+     },
+     {
+      "step": 5040,
+      "val_nats_tok": 0.47440880863220475
+     },
+     {
+      "step": 5600,
+      "val_nats_tok": 0.45782360992069693
+     },
+     {
+      "step": 6160,
+      "val_nats_tok": 0.4327452034176555
+     },
+     {
+      "step": 6720,
+      "val_nats_tok": 0.4186898441638963
+     },
+     {
+      "step": 7280,
+      "val_nats_tok": 0.39704146406199275
+     },
+     {
+      "step": 7840,
+      "val_nats_tok": 0.38903508080499716
+     },
+     {
+      "step": 8400,
+      "val_nats_tok": 0.37452155153754335
+     },
+     {
+      "step": 8960,
+      "val_nats_tok": 0.3661621596082305
+     },
+     {
+      "step": 9520,
+      "val_nats_tok": 0.35617861962810654
+     },
+     {
+      "step": 10080,
+      "val_nats_tok": 0.3486220255205078
+     },
+     {
+      "step": 10640,
+      "val_nats_tok": 0.3435039981261615
+     },
+     {
+      "step": 11200,
+      "val_nats_tok": 0.3376743928533798
+     }
+    ],
+    "3": [
+     {
+      "step": 0,
+      "val_nats_tok": 10.410991627965414
+     },
+     {
+      "step": 560,
+      "val_nats_tok": 1.15175190704111
+     },
+     {
+      "step": 1120,
+      "val_nats_tok": 0.8103777904129972
+     },
+     {
+      "step": 1680,
+      "val_nats_tok": 0.6823318392235925
+     },
+     {
+      "step": 2240,
+      "val_nats_tok": 0.6164639555293632
+     },
+     {
+      "step": 2800,
+      "val_nats_tok": 0.5684773423823688
+     },
+     {
+      "step": 3360,
+      "val_nats_tok": 0.529945785568452
+     },
+     {
+      "step": 3920,
+      "val_nats_tok": 0.5071446445560231
+     },
+     {
+      "step": 4480,
+      "val_nats_tok": 0.48514057714456416
+     },
+     {
+      "step": 5040,
+      "val_nats_tok": 0.46535363274917396
+     },
+     {
+      "step": 5600,
+      "val_nats_tok": 0.4480900296788915
+     },
+     {
+      "step": 6160,
+      "val_nats_tok": 0.43496553520543074
+     },
+     {
+      "step": 6720,
+      "val_nats_tok": 0.41425245615956274
+     },
+     {
+      "step": 7280,
+      "val_nats_tok": 0.39886057998020524
+     },
+     {
+      "step": 7840,
+      "val_nats_tok": 0.38757592845090777
+     },
+     {
+      "step": 8400,
+      "val_nats_tok": 0.374944597899663
+     },
+     {
+      "step": 8960,
+      "val_nats_tok": 0.36747826039736975
+     },
+     {
+      "step": 9520,
+      "val_nats_tok": 0.35782051495513306
+     },
+     {
+      "step": 10080,
+      "val_nats_tok": 0.34734362926100615
+     },
+     {
+      "step": 10640,
+      "val_nats_tok": 0.34290462159203455
+     },
+     {
+      "step": 11200,
+      "val_nats_tok": 0.3379619795724939
+     }
+    ],
+    "4": [
+     {
+      "step": 0,
+      "val_nats_tok": 10.462888586003562
+     },
+     {
+      "step": 560,
+      "val_nats_tok": 1.1380840126771328
+     },
+     {
+      "step": 1120,
+      "val_nats_tok": 0.8155951017958863
+     },
+     {
+      "step": 1680,
+      "val_nats_tok": 0.6920580604473295
+     },
+     {
+      "step": 2240,
+      "val_nats_tok": 0.6149564410993512
+     },
+     {
+      "step": 2800,
+      "val_nats_tok": 0.5828249317397864
+     },
+     {
+      "step": 3360,
+      "val_nats_tok": 0.5346923820486594
+     },
+     {
+      "step": 3920,
+      "val_nats_tok": 0.5173024389901472
+     },
+     {
+      "step": 4480,
+      "val_nats_tok": 0.4881707549310101
+     },
+     {
+      "step": 5040,
+      "val_nats_tok": 0.47069018250787803
+     },
+     {
+      "step": 5600,
+      "val_nats_tok": 0.44783526795772816
+     },
+     {
+      "step": 6160,
+      "val_nats_tok": 0.43403555582699765
+     },
+     {
+      "step": 6720,
+      "val_nats_tok": 0.41607396342217506
+     },
+     {
+      "step": 7280,
+      "val_nats_tok": 0.40204157911392
+     },
+     {
+      "step": 7840,
+      "val_nats_tok": 0.3911500828653865
+     },
+     {
+      "step": 8400,
+      "val_nats_tok": 0.37591323796313353
+     },
+     {
+      "step": 8960,
+      "val_nats_tok": 0.36590583269202454
+     },
+     {
+      "step": 9520,
+      "val_nats_tok": 0.35650143062011785
+     },
+     {
+      "step": 10080,
+      "val_nats_tok": 0.3502405932455195
+     },
+     {
+      "step": 10640,
+      "val_nats_tok": 0.3437611132048888
+     },
+     {
+      "step": 11200,
+      "val_nats_tok": 0.3407175451104127
+     }
+    ]
+   }
+  }
+ }
+}

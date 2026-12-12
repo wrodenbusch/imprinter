@@ -1,0 +1,53 @@
+{
+ "budget_gpu_hours": 16.0,
+ "corpus": {
+  "block_size": 1024,
+  "eot": 0,
+  "name": "py",
+  "pack": "/home/will/packs/py_ast_423k",
+  "render": "astcompact",
+  "structure": "/home/will/packs/py_ast_423k_dompath",
+  "vocab_size": 32768
+ },
+ "floors": {
+  "pooled:py": 0.002035
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 256,
+  "n_head": 2,
+  "n_layer": 6
+ },
+ "hours_per_run": 1.1,
+ "name": "m1-py-depth",
+ "notes": "sd_paired pooled over the 25 py arms with >=5 finished seeds vs rope_seq in /mnt/ai/topos-runs/py (df 115). Budget: 10 runs x 1.1 h + margin for one retry wave.",
+ "root": "/mnt/ai/imprinter/runs/m1-py-depth",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": true,
+  "eval_interval": 560,
+  "eval_records": 1024,
+  "grad_clip": 1.0,
+  "learning_rate": 0.0012,
+  "lr_decay_iters": 11200,
+  "lr_smoked": true,
+  "max_iters": 11200,
+  "micro_batch": 2,
+  "min_lr": 0.00012,
+  "records_per_step": 256,
+  "token_budget": 8192,
+  "warmup_iters": 224,
+  "weight_decay": 0.1
+ },
+ "seeds_available": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ]
+}
